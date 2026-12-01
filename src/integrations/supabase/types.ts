@@ -25,6 +25,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_name?: string | null
@@ -62,6 +63,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -101,6 +103,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -129,6 +132,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           code?: string
           created_at?: string
@@ -165,6 +169,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -199,6 +204,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -240,6 +246,7 @@ export type Database = {
           id: number
           token: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           token?: string
@@ -257,25 +264,26 @@ export type Database = {
           id: string
           issue_date: string
           news_count: number
-          overrides: Json
+          overrides: NonNullable<Json>
           page_count: number
-          pages: Json
+          pages: NonNullable<Json>
           source_date: string
           status: string
-          template: Json
+          template: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           generated_at?: string
           id?: string
           issue_date: string
           news_count?: number
-          overrides?: Json
+          overrides?: NonNullable<Json>
           page_count?: number
-          pages?: Json
+          pages?: NonNullable<Json>
           source_date: string
           status?: string
-          template?: Json
+          template?: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -283,12 +291,12 @@ export type Database = {
           id?: string
           issue_date?: string
           news_count?: number
-          overrides?: Json
+          overrides?: NonNullable<Json>
           page_count?: number
-          pages?: Json
+          pages?: NonNullable<Json>
           source_date?: string
           status?: string
-          template?: Json
+          template?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -303,6 +311,7 @@ export type Database = {
           status: string
           trigger: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -330,36 +339,38 @@ export type Database = {
           automation_enabled: boolean
           id: number
           logo_url: string | null
-          page_categories: Json
+          page_categories: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           automation_enabled?: boolean
           id?: number
           logo_url?: string | null
-          page_categories?: Json
+          page_categories?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           automation_enabled?: boolean
           id?: number
           logo_url?: string | null
-          page_categories?: Json
+          page_categories?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
       }
       epaper_templates: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           id: string
           is_active: boolean
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           is_active?: boolean
@@ -367,7 +378,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           id?: string
           is_active?: boolean
@@ -386,6 +397,7 @@ export type Database = {
           news_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -422,6 +434,7 @@ export type Database = {
           page_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           auto_enabled?: boolean
@@ -449,6 +462,7 @@ export type Database = {
           uploaded_by: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_name: string
@@ -483,7 +497,7 @@ export type Database = {
           epaper_exclude: boolean
           featured_image: string | null
           id: string
-          images: Json
+          images: NonNullable<Json>
           is_breaking: boolean
           is_top: boolean
           location: string | null
@@ -503,6 +517,7 @@ export type Database = {
           video_url: string | null
           views: number
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           caption?: string | null
@@ -514,7 +529,7 @@ export type Database = {
           epaper_exclude?: boolean
           featured_image?: string | null
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           is_breaking?: boolean
           is_top?: boolean
           location?: string | null
@@ -545,7 +560,7 @@ export type Database = {
           epaper_exclude?: boolean
           featured_image?: string | null
           id?: string
-          images?: Json
+          images?: NonNullable<Json>
           is_breaking?: boolean
           is_top?: boolean
           location?: string | null
@@ -607,6 +622,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           body: string
@@ -649,6 +665,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           created_at?: string
@@ -693,6 +710,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -725,7 +743,7 @@ export type Database = {
           background_url: string | null
           created_at: string
           created_by: string | null
-          elements: Json
+          elements: NonNullable<Json>
           height: number
           id: string
           is_active: boolean
@@ -734,6 +752,7 @@ export type Database = {
           updated_at: string
           width: number
         }
+        ComputedFields: never
         Insert: {
           ad_image_url?: string | null
           ad_text?: string | null
@@ -741,7 +760,7 @@ export type Database = {
           background_url?: string | null
           created_at?: string
           created_by?: string | null
-          elements?: Json
+          elements?: NonNullable<Json>
           height?: number
           id?: string
           is_active?: boolean
@@ -757,7 +776,7 @@ export type Database = {
           background_url?: string | null
           created_at?: string
           created_by?: string | null
-          elements?: Json
+          elements?: NonNullable<Json>
           height?: number
           id?: string
           is_active?: boolean
@@ -785,6 +804,7 @@ export type Database = {
           upazila_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           can_publish?: boolean
           created_at?: string
@@ -843,6 +863,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           district_id: string
@@ -876,6 +897,7 @@ export type Database = {
           module: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -897,6 +919,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -936,6 +959,7 @@ export type Database = {
           website_url: string
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           about_text?: string
           contact_email?: string | null
