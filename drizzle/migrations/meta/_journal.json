@@ -22,6 +22,20 @@
       "when": 1793686970349,
       "tag": "0002_facebook_settings_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796183816497,
+      "tag": "0003_tighten_media_epaper_read_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796184038429,
+      "tag": "0004_restrict_epaper_configuration_reads",
+      "breakpoints": true
     }
   ]
 }

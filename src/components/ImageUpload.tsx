@@ -3,6 +3,7 @@ import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { uploadImage } from "@/lib/upload";
+import { useMediaPreviewUrl } from "@/lib/media-preview";
 
 type Props = {
   value: string | null;
@@ -14,6 +15,7 @@ type Props = {
 export function ImageUpload({ value, onChange, folder = "news", label = "ছবি" }: Props) {
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewUrl = useMediaPreviewUrl(value);
 
   const handleFile = async (file: File) => {
     setBusy(true);
@@ -43,7 +45,7 @@ export function ImageUpload({ value, onChange, folder = "news", label = "ছব�
       />
       {value ? (
         <div className="relative overflow-hidden rounded-md border border-border">
-          <img src={value} alt={label} className="max-h-56 w-full object-cover" />
+          <img src={previewUrl ?? value} alt={label} className="max-h-56 w-full object-cover" />
           <Button
             type="button"
             variant="destructive"

@@ -3,6 +3,7 @@ import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { uploadImage } from "@/lib/upload";
+import { MediaPreviewImage } from "@/lib/media-preview";
 
 type Props = {
   value: string[];
@@ -57,7 +58,7 @@ export function GalleryUpload({ value, onChange, folder = "news", max = 8 }: Pro
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {value.map((url) => (
             <div key={url} className="relative overflow-hidden rounded-md border border-border">
-              <img src={url} alt="সংবাদের ছবি" loading="lazy" className="h-24 w-full object-cover" />
+              <MediaPreviewImage src={url} alt="সংবাদের ছবি" loading="lazy" className="h-24 w-full object-cover" />
               <button
                 type="button"
                 aria-label="ছবি সরান"

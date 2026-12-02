@@ -7,6 +7,7 @@ import { ImageUpload } from "@/components/ImageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AD_PLACEMENTS, deleteAd, fetchAllAds, saveAd, type Ad } from "@/lib/ads";
+import { MediaPreviewImage } from "@/lib/media-preview";
 
 export const Route = createFileRoute("/admin/ads")({ staticData: { sitemap: false },
   head: () => ({
@@ -82,7 +83,7 @@ function AdsPage() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {ads.map((ad) => (
                 <li key={ad.id} className="min-w-0 rounded-lg border border-border bg-card p-3">
-                  <img src={ad.image_url} alt={ad.title} className="h-28 w-full rounded object-cover" />
+                  <MediaPreviewImage src={ad.image_url} alt={ad.title} className="h-28 w-full rounded object-cover" />
                   <p className="mt-2 truncate font-semibold">{ad.title}</p>
                   <p className="text-xs text-muted-foreground">
                     {AD_PLACEMENTS.find((p) => p.key === ad.placement)?.label ?? ad.placement} · {ad.is_active ? "সক্রিয়" : "নিষ্ক্রিয়"}

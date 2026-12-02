@@ -7,6 +7,7 @@ import { ImageUpload } from "@/components/ImageUpload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { deleteMedia, fetchMedia } from "@/lib/admin";
+import { MediaPreviewImage } from "@/lib/media-preview";
 import { formatBnDate, toBn } from "@/lib/mtv";
 
 export const Route = createFileRoute("/admin/media")({ staticData: { sitemap: false },
@@ -70,7 +71,7 @@ function AdminMedia() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {rows.map((m) => (
               <div key={m.id} className="rounded border border-border p-2">
-                <img
+                <MediaPreviewImage
                   src={m.url}
                   alt={m.file_name}
                   loading="lazy"

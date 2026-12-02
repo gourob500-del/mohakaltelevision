@@ -11,6 +11,7 @@ import { PhotoCardButton } from "@/components/PhotoCardDialog";
 import { AdSlot } from "@/components/AdSlot";
 import { NEWS_SELECT, fetchAdjacentNews, fetchNewsBySlug, type NewsRow } from "@/lib/queries";
 import { formatBnDate, toBn } from "@/lib/mtv";
+import { sanitizeNewsContent } from "@/lib/sanitize-news-content";
 
 export const Route = createFileRoute("/news/$slug")({
   staticData: { sitemap: true },
@@ -257,7 +258,7 @@ function NewsDetail() {
           {isHtml ? (
             <div
               className="news-body mt-5"
-              dangerouslySetInnerHTML={{ __html: news.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeNewsContent(news.content) }}
             />
           ) : (
             <div className="news-body news-body-plain mt-5">{news.content}</div>

@@ -8,6 +8,7 @@ import { AdminShell, EmptyState, useAdminReady } from "@/components/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { MediaPreviewImage } from "@/lib/media-preview";
 import { fetchRepresentatives, setAccountStatus, updateProfile } from "@/lib/admin";
 import { createRepresentative } from "@/lib/admin.functions";
 import { fetchDistricts, fetchUpazilas } from "@/lib/queries";
@@ -209,7 +210,7 @@ function AdminReps() {
               <li key={p.id} className="py-3">
                 <div className="flex flex-wrap items-center gap-3">
                   {p.photo_url ? (
-                    <img src={p.photo_url} alt={p.full_name} className="h-10 w-10 rounded-full object-cover" />
+                    <MediaPreviewImage src={p.photo_url} alt={p.full_name} className="h-10 w-10 rounded-full object-cover" />
                   ) : (
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-sm font-bold">
                       {p.full_name.slice(0, 1) || "?"}

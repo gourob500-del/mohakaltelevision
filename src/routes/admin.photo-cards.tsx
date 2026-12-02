@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { supabase } from "@/integrations/supabase/client";
 import { fetchSettings } from "@/lib/queries";
 import { PHOTO_CARD_FIELDS, renderPhotoCard, type PhotoCardNews, type PhotoCardTemplate, type TemplateElement } from "@/lib/photo-card";
+import { resolveMediaPreviewUrl } from "@/lib/media-preview";
 
 export const Route = createFileRoute("/admin/photo-cards")({ staticData: { sitemap: false },
   head: () => ({
@@ -52,7 +53,17 @@ function usePreview(tpl: PhotoCardTemplate | null, news: PhotoCardNews | null | 
       void (async () => {
         const s = await fetchSettings();
         if (!s) throw new Error("সেটিংস পাওয়া যায়নি");
-        const b = await renderPhotoCard(news, s, tpl);
+        const [logoUrl, newsImageUrl, backgroundUrl, adImageUrl] = await Promise.all([
+          resolveMediaPreviewUrl(s.logo_url),
+          resolveMediaPreviewUrl(news.featured_image),
+          resolveMediaPreviewUrl(tpl.background_url),
+          resolveMediaPreviewUrl(tpl.ad_image_url),
+        ]);
+        const b = await renderPhotoCard(
+          { ...news, featured_image: newsImageUrl },
+          { ...s, logo_url: logoUrl },
+          { ...tpl, background_url: backgroundUrl, ad_image_url: adImageUrl },
+        );
         if (!active) return;
         made = URL.createObjectURL(b); setUrl(made); setErr("");
       })().catch((e) => active && setErr(e instanceof Error ? e.message : "প্রিভিউ তৈরি হয়নি"));
