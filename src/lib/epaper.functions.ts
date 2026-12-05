@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { dhakaDate, dhakaDayRange, nextRunAt, sourceDateFor } from "@/lib/epaper-layout";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -220,4 +221,53 @@ export const saveEpaperOverrides = createServerFn({ method: "POST" })
     const rebuilt = await generateIssue({ issueDate: data.issueDate, trigger: "MANUAL" });
     if (!rebuilt.ok) throw new Error(rebuilt.error);
     return rebuilt;
+  });
+
+/** Returns protected configuration and real published stories for the selected issue date. */
+export const getEpaperAdminData = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z.object({ issueDate: z.string().regex(DATE_RE).optional() }).parse(input ?? {}),
+  )
+  .handler(async ({ data, context }) => {
+    await assertEpaperAdmin(context);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const issueDate = data.issueDate ?? dhakaDate();
+    const sourceDate = sourceDateFor(issueDate);
+    const range = dhakaDayRange(sourceDate);
+    const [settingsQ, templatesQ, issuesQ, runsQ, newsQ, categoriesQ, issueQ] = await Promise.all([
+      supabaseAdmin.from("epaper_settings").select("*").eq("id", 1).maybeSingle(),
+      supabaseAdmin.from("epaper_templates").select("id, name, config, is_active, created_at, updated_at").order("created_at"),
+      supabaseAdmin.from("epaper_issues").select("issue_date, source_date, status, page_count, news_count, generated_at").order("issue_date", { ascending: false }).limit(30),
+      supabaseAdmin.from("epaper_runs").select("id, issue_date, trigger, status, message, news_count, page_count, created_at").order("created_at", { ascending: false }).limit(20),
+      supabaseAdmin.from("news").select("id, slug, title, published_at, reporter_name, featured_image, epaper_exclude, category:categories(name, slug)").eq("status", "PUBLISHED").gte("published_at", range.start).lte("published_at", range.end).order("published_at", { ascending: false }).limit(300),
+      supabaseAdmin.from("categories").select("id, name, slug, is_active").order("sort_order"),
+      supabaseAdmin.from("epaper_issues").select("overrides").eq("issue_date", issueDate).maybeSingle(),
+    ]);
+    for (const result of [settingsQ, templatesQ, issuesQ, runsQ, newsQ, categoriesQ, issueQ]) {
+      if (result.error) throw new Error(result.error.message);
+    }
+    return {
+      issueDate,
+      sourceDate,
+      nextRunAt: nextRunAt().toISOString(),
+      settings: settingsQ.data,
+      templates: templatesQ.data ?? [],
+      issues: issuesQ.data ?? [],
+      runs: runsQ.data ?? [],
+      news: newsQ.data ?? [],
+      categories: categoriesQ.data ?? [],
+      overrides: (issueQ.data?.overrides ?? {}) as Record<string, number>,
+    };
+  });
+
+/** Lists all ad placements for the protected ad manager. */
+export const listEpaperAds = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertEpaperAdmin(context);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.from("epaper_ads").select("*").order("sort_order").order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
   });

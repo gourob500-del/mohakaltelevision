@@ -387,34 +387,153 @@ export type Database = {
         }
         Relationships: []
       }
+      facebook_accounts: {
+        Row: {
+          access_token: string
+          connected_by: string
+          created_at: string
+          facebook_user_id: string
+          id: string
+          name: string
+          token_expires_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token: string
+          connected_by: string
+          created_at?: string
+          facebook_user_id: string
+          id?: string
+          name: string
+          token_expires_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          connected_by?: string
+          created_at?: string
+          facebook_user_id?: string
+          id?: string
+          name?: string
+          token_expires_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      facebook_oauth_states: {
+        Row: {
+          admin_user_id: string
+          created_at: string
+          expires_at: string
+          state: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_user_id: string
+          created_at?: string
+          expires_at: string
+          state: string
+        }
+        Update: {
+          admin_user_id?: string
+          created_at?: string
+          expires_at?: string
+          state?: string
+        }
+        Relationships: []
+      }
+      facebook_pages: {
+        Row: {
+          access_token: string
+          account_id: string
+          auto_enabled: boolean
+          category: string | null
+          created_at: string
+          id: string
+          name: string
+          page_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token: string
+          account_id: string
+          auto_enabled?: boolean
+          category?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          page_id: string
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          account_id?: string
+          auto_enabled?: boolean
+          category?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          page_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "facebook_pages_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "facebook_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       facebook_posts: {
         Row: {
+          attempt_count: number
           created_at: string
           error: string | null
           fb_comment_id: string | null
           fb_post_id: string | null
           id: string
+          image_path: string | null
           news_id: string
+          page_id: string | null
+          page_name: string | null
+          source: string
           status: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
+          attempt_count?: number
           created_at?: string
           error?: string | null
           fb_comment_id?: string | null
           fb_post_id?: string | null
           id?: string
+          image_path?: string | null
           news_id: string
+          page_id?: string | null
+          page_name?: string | null
+          source?: string
           status: string
+          updated_at?: string
         }
         Update: {
+          attempt_count?: number
           created_at?: string
           error?: string | null
           fb_comment_id?: string | null
           fb_post_id?: string | null
           id?: string
+          image_path?: string | null
           news_id?: string
+          page_id?: string | null
+          page_name?: string | null
+          source?: string
           status?: string
+          updated_at?: string
         }
         Relationships: [
           {
