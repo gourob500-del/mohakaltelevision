@@ -38,6 +38,7 @@ import { Route as AdminNewsIndexRouteImport } from './routes/admin.news.index'
 import { Route as AdminNewsIdRouteImport } from './routes/admin.news.$id'
 import { Route as AdminNewsNewRouteImport } from './routes/admin.news.new'
 import { Route as ApiPublicEpaperGenerateRouteImport } from './routes/api/public/epaper-generate'
+import { Route as ApiPublicFacebookCallbackRouteImport } from './routes/api/public/facebook-callback'
 import { Route as RepresentativeNewsIndexRouteImport } from './routes/representative.news.index'
 import { Route as RepresentativeNewsNewRouteImport } from './routes/representative.news.new'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
@@ -187,6 +188,12 @@ const ApiPublicEpaperGenerateRoute = ApiPublicEpaperGenerateRouteImport.update({
   path: '/api/public/epaper-generate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFacebookCallbackRoute =
+  ApiPublicFacebookCallbackRouteImport.update({
+    id: '/api/public/facebook-callback',
+    path: '/api/public/facebook-callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RepresentativeNewsIndexRoute = RepresentativeNewsIndexRouteImport.update({
   id: '/representative/news/',
   path: '/representative/news/',
@@ -232,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/admin/news/$id': typeof AdminNewsIdRoute
   '/admin/news/new': typeof AdminNewsNewRoute
   '/api/public/epaper-generate': typeof ApiPublicEpaperGenerateRoute
+  '/api/public/facebook-callback': typeof ApiPublicFacebookCallbackRoute
   '/representative/news/new': typeof RepresentativeNewsNewRoute
   '/admin/news/': typeof AdminNewsIndexRoute
   '/representative/news/': typeof RepresentativeNewsIndexRoute
@@ -266,6 +274,7 @@ export interface FileRoutesByTo {
   '/admin/news/$id': typeof AdminNewsIdRoute
   '/admin/news/new': typeof AdminNewsNewRoute
   '/api/public/epaper-generate': typeof ApiPublicEpaperGenerateRoute
+  '/api/public/facebook-callback': typeof ApiPublicFacebookCallbackRoute
   '/representative/news/new': typeof RepresentativeNewsNewRoute
   '/admin/news': typeof AdminNewsIndexRoute
   '/representative/news': typeof RepresentativeNewsIndexRoute
@@ -301,6 +310,7 @@ export interface FileRoutesById {
   '/admin/news/$id': typeof AdminNewsIdRoute
   '/admin/news/new': typeof AdminNewsNewRoute
   '/api/public/epaper-generate': typeof ApiPublicEpaperGenerateRoute
+  '/api/public/facebook-callback': typeof ApiPublicFacebookCallbackRoute
   '/representative/news/new': typeof RepresentativeNewsNewRoute
   '/admin/news/': typeof AdminNewsIndexRoute
   '/representative/news/': typeof RepresentativeNewsIndexRoute
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/admin/news/$id'
     | '/admin/news/new'
     | '/api/public/epaper-generate'
+    | '/api/public/facebook-callback'
     | '/representative/news/new'
     | '/admin/news/'
     | '/representative/news/'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/admin/news/$id'
     | '/admin/news/new'
     | '/api/public/epaper-generate'
+    | '/api/public/facebook-callback'
     | '/representative/news/new'
     | '/admin/news'
     | '/representative/news'
@@ -405,6 +417,7 @@ export interface FileRouteTypes {
     | '/admin/news/$id'
     | '/admin/news/new'
     | '/api/public/epaper-generate'
+    | '/api/public/facebook-callback'
     | '/representative/news/new'
     | '/admin/news/'
     | '/representative/news/'
@@ -440,6 +453,7 @@ export interface RootRouteChildren {
   AdminNewsIdRoute: typeof AdminNewsIdRoute
   AdminNewsNewRoute: typeof AdminNewsNewRoute
   ApiPublicEpaperGenerateRoute: typeof ApiPublicEpaperGenerateRoute
+  ApiPublicFacebookCallbackRoute: typeof ApiPublicFacebookCallbackRoute
   RepresentativeNewsNewRoute: typeof RepresentativeNewsNewRoute
   AdminNewsIndexRoute: typeof AdminNewsIndexRoute
   RepresentativeNewsIndexRoute: typeof RepresentativeNewsIndexRoute
@@ -651,6 +665,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEpaperGenerateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/facebook-callback': {
+      id: '/api/public/facebook-callback'
+      path: '/api/public/facebook-callback'
+      fullPath: '/api/public/facebook-callback'
+      preLoaderRoute: typeof ApiPublicFacebookCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/representative/news/': {
       id: '/representative/news/'
       path: '/representative/news'
@@ -704,6 +725,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminNewsIdRoute: AdminNewsIdRoute,
   AdminNewsNewRoute: AdminNewsNewRoute,
   ApiPublicEpaperGenerateRoute: ApiPublicEpaperGenerateRoute,
+  ApiPublicFacebookCallbackRoute: ApiPublicFacebookCallbackRoute,
   RepresentativeNewsNewRoute: RepresentativeNewsNewRoute,
   AdminNewsIndexRoute: AdminNewsIndexRoute,
   RepresentativeNewsIndexRoute: RepresentativeNewsIndexRoute,

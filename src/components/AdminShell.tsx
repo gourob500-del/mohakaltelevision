@@ -3,6 +3,8 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   FileText,
   FolderTree,
+  BookOpen,
+  Facebook,
   Image,
   LayoutDashboard,
   MapPin,
@@ -24,6 +26,9 @@ export const ADMIN_NAV: NavItem[] = [
   { label: "জেলা ও উপজেলা", to: "/admin/locations", icon: MapPin },
   { label: "মিডিয়া লাইব্রেরি", to: "/admin/media", icon: Image },
   { label: "ফটোকার্ড টেমপ্লেট", to: "/admin/photo-cards", icon: Image },
+  { label: "ই-পেপার", to: "/admin/epaper", icon: BookOpen },
+  { label: "ই-পেপার বিজ্ঞাপন", to: "/admin/epaper-ads", icon: Megaphone },
+  { label: "Facebook পোস্টিং", to: "/admin/facebook", icon: Facebook },
   { label: "বিজ্ঞাপন", to: "/admin/ads", icon: Megaphone },
   { label: "ওয়েবসাইট সেটিংস", to: "/admin/settings", icon: Settings },
   { label: "অ্যাডমিন ও অনুমতি", to: "/admin/users", icon: ShieldCheck },

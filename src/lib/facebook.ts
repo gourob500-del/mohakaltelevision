@@ -1,5 +1,8 @@
 /** Client-safe Facebook post text builders (also used inside server handlers). */
 
+export const FACEBOOK_GRAPH_VERSION = "v25.0";
+export const FACEBOOK_CALLBACK_PATH = "/api/public/facebook-callback";
+
 export type CaptionNews = {
   slug: string;
   title: string;
@@ -43,4 +46,14 @@ export function buildFacebookCaption(news: CaptionNews, settings: CaptionSetting
 /** The first-comment text that carries the article link (Facebook reach trick). */
 export function buildFacebookComment(url: string): string {
   return `👇 বিস্তারিত সংবাদের লিঙ্ক:\n${url}`;
+}
+
+/** Enforces the caller-owned, news-specific storage path used for generated card images. */
+export function isFacebookCardPath(path: string, userId: string, newsId: string): boolean {
+  const pieces = path.split("/");
+  return pieces.length === 4 &&
+    pieces[0] === "facebook-cards" &&
+    pieces[1] === userId &&
+    pieces[2] === newsId &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.png$/i.test(pieces[3] ?? "");
 }
