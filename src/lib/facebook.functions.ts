@@ -54,94 +54,6 @@ async function assertAdmin(context: AuthContext) {
   if (profile?.status !== "ACTIVE") throw new Error("Forbidden");
 }
 
-/** Starts the provider sign-in using an expiring, single-use state row. */
-export const startFacebookOAuth = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    await assertAdmin(context);
-    const appId = process.env["FACEBOOK_APP_ID"];
-    const appSecret = process.env["FACEBOOK_APP_SECRET"];
-    if (!appId || !appSecret) throw new Error("Facebook App ID/Secret সংরক্ষিত নেই।");
-
-    const redirectUri = new URL(CALLBACK_PATH, getRequest().url).href;
-    const state = crypto.randomUUID();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const now = new Date();
-    await supabaseAdmin.from("facebook_oauth_states").delete().lt("expires_at", now.toISOString());
-    const { error } = await supabaseAdmin.from("facebook_oauth_states").insert({
-      state,
-      admin_user_id: context.userId,
-      expires_at: new Date(now.getTime() + 10 * 60 * 1000).toISOString(),
-    });
-    if (error) throw new Error(error.message);
-
-    const authorization = new URL(`https://www.facebook.com/${FACEBOOK_GRAPH_VERSION}/dialog/oauth`);
-    authorization.search = new URLSearchParams({
-      client_id: appId,
-      redirect_uri: redirectUri,
-      state,
-      response_type: "code",
-      scope: "pages_show_list,pages_read_engagement,pages_manage_posts,pages_manage_engagement",
-    }).toString();
-    return { url: authorization.href, redirectUri };
-  });
-
-/** Safe admin data for the multi-page connection and retry dashboard. */
-export const getFacebookAdminData = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [accountsQ, pagesQ, historyQ, newsQ] = await Promise.all([
-      supabaseAdmin.from("facebook_accounts").select("id, facebook_user_id, name, token_expires_at, created_at").order("created_at", { ascending: false }),
-      supabaseAdmin.from("facebook_pages").select("id, page_id, account_id, name, category, auto_enabled, updated_at").order("name"),
-      supabaseAdmin.from("facebook_posts").select("id, news_id, fb_post_id, fb_comment_id, status, error, created_at, updated_at, page_id, page_name, attempt_count, source, news:news_id(title, slug)").order("created_at", { ascending: false }).limit(100),
-      supabaseAdmin.from("news").select("id, slug, title, featured_image, reporter_name, reporter_designation, published_at").eq("status", "PUBLISHED").order("published_at", { ascending: false }).limit(30),
-    ]);
-    for (const result of [accountsQ, pagesQ, historyQ, newsQ]) {
-      if (result.error) throw new Error(result.error.message);
-    }
-    const accountNames = new Map((accountsQ.data ?? []).map((account) => [account.id, account.name]));
-    return {
-      accounts: accountsQ.data ?? [],
-      pages: (pagesQ.data ?? []).map((page) => ({
-        ...page,
-        account_name: accountNames.get(page.account_id) ?? "Facebook account",
-      })),
-      history: historyQ.data ?? [],
-      recentNews: newsQ.data ?? [],
-      appConfigured: Boolean(process.env["FACEBOOK_APP_ID"] && process.env["FACEBOOK_APP_SECRET"]),
-      callbackPath: CALLBACK_PATH,
-    };
-  });
-
-/** Changes the auto-post setting for one page. */
-export const setFacebookPageAutoPost = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ pageId: z.string().trim().min(1).max(120), enabled: z.boolean() }).parse(input))
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin.from("facebook_pages")
-      .update({ auto_enabled: data.enabled, updated_at: new Date().toISOString() })
-      .eq("page_id", data.pageId).select("id").maybeSingle();
-    if (error) throw new Error(error.message);
-    if (!row) throw new Error("Facebook পেজটি পাওয়া যায়নি।");
-    return { ok: true };
-  });
-
-/** Disconnects an account and its page credentials while retaining its post history. */
-export const disconnectFacebookAccount = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
-  .handler(async ({ data, context }) => {
-    await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("facebook_accounts").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
 async function readNews(
   admin: import("@supabase/supabase-js").SupabaseClient,
   newsId: string,
@@ -449,7 +361,10 @@ async function postToPage(
       if (signedError || !signed?.signedUrl) throw new Error("ফটোকার্ডের সাময়িক লিংক তৈরি করা যায়নি।");
       const body = new URLSearchParams({
         url: signed.signedUrl,
-        caption: buildFacebookCaption(news, { site_name: site?.site_name, website_url: site?.website_url }),
+        caption: buildFacebookCaption(news, {
+          site_name: site?.site_name ?? null,
+          website_url: site?.website_url ?? null,
+        }),
         access_token: page.access_token,
       });
       const photoResponse = await fetch(`${GRAPH}/${encodeURIComponent(page.page_id)}/photos`, {

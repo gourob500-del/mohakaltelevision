@@ -37,7 +37,7 @@ export function CategoryNav() {
           {c.name}
         </Link>
       ))}
-      <Link to="/epaper" activeProps={ACTIVE} className={LINK_CLASS}>
+      <Link to="/epaper" search={{ date: undefined }} activeProps={ACTIVE} className={LINK_CLASS}>
         <BookOpen className="mr-1 inline h-4 w-4" /> ই-পেপার
       </Link>
     </div>
